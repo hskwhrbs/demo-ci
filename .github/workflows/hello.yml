@@ -1,0 +1,18 @@
+name: Hello CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:   # 允许在网页上手动点按钮触发
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Show info
+        run: |
+          echo "Hello, ${{ github.actor }}"
+          ls -la
+          uname -a
