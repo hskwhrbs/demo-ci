@@ -1,5 +1,8 @@
 # DevOps 实践课 · 学生版实验讲义
 
+![Python CI](https://github.com/hskwhrbs/demo-ci/actions/workflows/ci.yml/badge.svg)
+![Hello CI](https://github.com/hskwhrbs/demo-ci/actions/workflows/hello.yml/badge.svg)
+
 > 目标：一节课跑通 **提交代码 → 自动测试 → 质量门禁**。
 > 课前你只需要：一个 GitHub 账号、装好 Git、装好 Python 3.10+。
 
