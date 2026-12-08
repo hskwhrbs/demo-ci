@@ -64,6 +64,7 @@ demo-ci/
 ├── tests/
 │   └── test_app.py            ← 测试代码
 ├── requirements.txt           ← 依赖清单
+├── pytest.ini                 ← pytest 配置（关键，见第 4 节踩坑记录）
 └── README.md                  ← 本讲义
 ```
 
@@ -202,6 +203,14 @@ jobs:
         run: pytest -v
 ```
 
+**文件：`pytest.ini`（必须加，否则 CI 会失败）**
+
+```ini
+[pytest]
+pythonpath = .
+testpaths = tests
+```
+
 **先在本地跑一遍，确认测试本身没问题：**
 
 ```powershell
@@ -210,6 +219,12 @@ python -m pytest -v
 ```
 
 看到 `4 passed` 就说明本地 OK。
+
+> **⚠️ 真实踩坑记录（务必讲）**
+> `python -m pytest` 会把当前目录加进 `sys.path`，而 CI 里写的裸命令 `pytest -v` **不会**。
+> 于是本地全绿、云端一上去就报 `ModuleNotFoundError: No module named 'src'`。
+> 解决办法就是上面那个 `pytest.ini`，用 `pythonpath = .` 显式声明搜索路径。
+> 这是学生第一次做 CI 时最常见的「本地能跑、云端报错」现象，正好用来讲环境一致性。
 
 **然后提交：**
 
